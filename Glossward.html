@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A local proof desk for ERC-1155 metadata translations. Compare language overlays, catch missing text and export corrected JSON without an account or network.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Glossward · ERC-1155 localization proof desk</title>
+<style>:root{--ink:#242530;--muted:#535767;--line:#d8d9df;--purple:#513d91;--pale:#eeebf6;--paper:#f7f7f4;--green:#195b44;--amber:#89500c;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding:24px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);-webkit-text-size-adjust:100%}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;color:#686b75;background:#e5e5e8;border-color:#d3d3da;opacity:1}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #7957be;outline-offset:3px}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}
+.skip{position:fixed;top:8px;left:12px;z-index:10;padding:9px;background:#fff;color:#3a2174;transform:translateY(-170%)}.skip:focus{transform:none}.max{width:min(1224px,100% - max(48px,8vw));margin:0 auto}.mast{border-bottom:1px solid var(--line)}.mastrow,.mastRight,.brand,.specTag,.actions,.filters,.label,.inputHead,.sectionHead,.dHead,.fieldtabs,.basecode,.offline{display:flex;align-items:center}.mastrow{justify-content:space-between;min-height:65px;gap:12px}.brand{gap:12px;font-family:var(--serif);font-size:27px;letter-spacing:-1.3px;font-weight:bold}.brandtag,.kicker,.basecode,.specTag,.label,.counter,.localeBadge,.digit,.badgeTag,.shortcode{font-family:var(--mono)}.brandtag{border-left:1px solid #babcc3;margin-left:4px;padding-left:13px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600}.brandmark{position:relative;width:24px;height:27px;display:inline-block}.brandmark i{position:absolute;height:21px;width:11px;transform:skewY(-24deg);background:#3b2d68;left:1px;top:5px;border:1px solid var(--paper)}.brandmark i:nth-child(2){left:7px;top:2px;background:#7763a8}.brandmark i:nth-child(3){left:13px;top:5px;background:#ad9fcd}.mastRight{gap:18px}.offline{gap:7px;color:#455b50;font-size:12px;font-weight:600}.offline i,.specTag i{width:7px;height:7px;border-radius:50%;background:#377c5d;box-shadow:0 0 0 3px #377c5d15}
+.btn,.chip,.fieldtabs button,.close,.linkbtn{border:1px solid #c9c9d0;border-radius:7px;background:#fff;padding:9px 14px;font-size:13px;line-height:1.4;font-weight:620}.btn:hover:not(:disabled),.chip:hover,.fieldtabs button:hover,.close:hover{border-color:#a698c7;background:#f2f0f7}.btn.small{padding:7px 13px}.btn span,.btn b{margin-left:7px}.btn.primary{background:#47366e;color:#fff;border-color:#47366e}.btn.primary:hover:not(:disabled){background:#352550}.btn.primary:disabled{background:#e7e6ea;color:#686974;border-color:#d3d2d8}.btn.quiet{background:transparent}.btn.block{display:flex;justify-content:space-between;width:100%;margin-top:17px}.linkbtn{background:transparent;border:0;color:var(--purple);text-decoration:underline;padding:5px}
+.intro{display:grid;grid-template-columns:1fr minmax(0,.98fr);align-items:center;gap:clamp(32px,6vw,96px);padding:34px 0 30px}.kicker,.label,.specTag,.basecode,.counter,.badgeTag,.localeBadge{text-transform:uppercase;letter-spacing:1.2px;font-size:10px;font-weight:700;line-height:1.55}.kicker{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:var(--muted)}.shortline{width:27px;border-top:2px solid var(--purple)}.slash{color:#89818d}.intro h1,.sectionHead h2,.handoff h2,.dHead h2,.specimen h2{font-family:var(--serif);font-weight:500;line-height:1.07;letter-spacing:-.045em;margin:0}.intro h1{font-size:clamp(42px,4.4vw,71px)}.intro h1 em{font-weight:400;color:#55437d}.introDesc{margin:12px 0 0;color:var(--muted);line-height:1.6;max-width:500px;font-size:14px}.specimen{min-height:182px;position:relative;isolation:isolate;overflow:hidden;background:#262541;border:1px solid #35324c;border-radius:12px;display:flex;align-items:center;color:#fbf9ff}.specimen:after{content:'';position:absolute;bottom:9px;right:9px;width:22px;height:9px;border:solid #807baf;border-width:0 1px 1px 0}.specimenText{padding:21px 13px 22px 23px;flex:1;min-width:0}.specimen h2{font-size:clamp(23px,2.3vw,36px);line-height:1.15;margin:8px 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.specTag{color:#dfd7fc;gap:7px;letter-spacing:1.1px}.specTag i{width:5px;height:5px;background:#d6bd8c;box-shadow:none}.specimen p{margin:0;color:#e2deec;max-width:350px;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.basecode{color:#d6cde9;margin-top:12px;gap:6px;letter-spacing:.7px}.basecode b{color:#f9f7ff;text-transform:none}.plate{width:31%;min-width:100px;max-width:180px;height:145px;margin:10px 10px 10px 0}.specimen.generic .plate{display:none}.specimen.generic{border-left:5px solid #b8a3e3}.specimen.generic .specimenText{max-width:100%}
+.statusband{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #bfc0c5;padding:14px 0;margin-bottom:25px}.statusband>div{display:flex;align-items:center;gap:12px;padding:0 clamp(9px,2vw,28px);border-left:1px solid var(--line)}.statusband>div:first-child{padding-left:0;border-left:0}.statusband>div>span:last-child{font-size:12px;font-weight:630;color:var(--muted)}.digit{font-size:28px;line-height:1.15;letter-spacing:-1.5px}.green{color:var(--green)}.amber{color:var(--amber)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,.94fr);gap:clamp(20px,3vw,43px);align-items:start}.ledger,.editor{min-width:0}.sectionHead,.dHead{justify-content:space-between;gap:14px}.sectionHead h2,.handoff h2,.dHead h2{font-size:clamp(26px,2.45vw,38px)}.sectionHead .kicker,.handoff .kicker{margin:0 0 4px}.helper,.explain{color:var(--muted);line-height:1.6}.helper{font-size:13px;margin:8px 0 13px}.counter,.localeBadge{color:#4f485c;background:#eeedf0;border:1px solid #d9d6df;padding:4px 9px;border-radius:24px;white-space:nowrap;letter-spacing:.5px}.filters{gap:5px;margin:14px 0}.chip,.fieldtabs button{padding:6px 11px;border-radius:20px;font-size:12px;background:transparent}.chip[aria-pressed=true],.fieldtabs button[aria-pressed=true]{border-color:#4e4166;color:#fff;background:#4e4166}
+#matrix{border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}.matrixHead,.mrow{display:grid;grid-template-columns:minmax(78px,.77fr) repeat(var(--columns,2),minmax(0,1fr));align-items:stretch}.matrixHead{background:#efefeb;border-bottom:1px solid var(--line);font:600 10px/1.4 var(--mono);color:#555765;letter-spacing:.65px;text-transform:uppercase}.matrixHead>div{padding:8px 10px}.mrow:not(:last-child){border-bottom:1px solid #e7e6ea}.mlang{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:8px 9px 8px 12px;line-height:1.2}.mlang b{font-size:12px;overflow-wrap:anywhere}.mlang small{font:10px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:1px}.cell{min-width:0;text-align:left;align-self:center;display:flex;align-items:center;gap:6px;margin:6px 4px;padding:6px 5px;background:transparent;border:1px solid transparent;border-radius:5px;font:600 12px/1.25 var(--sans);color:#365946;min-height:33px}.cell:hover{border-color:#b6acc9;background:#f5f3f8}.cell[aria-pressed=true]{border-color:#a79dc1;background:#f1edf8}.cell:focus-visible{outline-offset:-1px}.symbol{display:inline-flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:16px;border-radius:4px;background:#e0eee4;font:700 11px/1 var(--mono)}.s-same,.s-blank,.s-missing,.s-invalid{color:#774605}.s-same .symbol,.s-blank .symbol,.s-missing .symbol,.s-invalid .symbol{background:#f7eccf}.s-unloaded{color:#616171}.s-unloaded .symbol{background:#ebebf1}.s-approved{color:#3d506f}.s-approved .symbol{background:#e3e9f2}.legend{display:flex;align-items:flex-start;gap:8px;margin-top:13px;font-size:12px}.legendDot{border:1px solid #a9aab3;display:grid;place-items:center;min-width:16px;height:16px;margin-top:2px;border-radius:50%;font:600 11px var(--mono)}.empty{padding:14px;color:var(--muted);font-size:13px}
+.editor{padding:19px 21px;border:1px solid #d3cfdc;box-shadow:0 2px 0 #4132540a;border-radius:12px;background:#fff}.editor .sectionHead{align-items:flex-end}.localeBadge{color:#4c3e72;background:#efebf7;text-transform:none;border-color:#dbd3e9;font-size:12px}.fieldtabs{gap:4px;margin:13px 0 11px}.fieldtabs button{text-transform:capitalize}.basebox{background:#f5f4f7;border-left:3px solid #ada0c5;padding:8px 10px;margin:6px 0 11px}.label{color:#555360;gap:7px;letter-spacing:.8px}.label>b,.label>span{font-weight:500;text-transform:none;letter-spacing:normal}.basebox p{font-size:13px;margin:3px 0 0;color:#36333f;overflow-wrap:anywhere;white-space:pre-wrap}.inputHead{justify-content:space-between;gap:8px;margin:0 0 5px}.inputHead label,dialog label{font-weight:600;font-size:13px}.state{font-size:11px;font-weight:650;color:#59525f}.editor textarea,dialog textarea,dialog select,dialog input[type=file]{width:100%;min-width:0;border:1px solid #bbbac5;border-radius:6px;background:#fff;padding:8px 10px;font:14px/1.45 var(--sans)}.editor textarea{resize:vertical;min-height:73px}.editor textarea::placeholder,dialog textarea::placeholder{color:#686875}.explain{font-size:12px;margin:3px 0 10px}.actions{gap:6px;flex-wrap:wrap}.route{padding-top:12px;border-top:1px solid #e2e0e7;margin-top:16px}.route code{display:block;overflow-wrap:anywhere;color:#574973;font-size:12px;margin-top:3px}.route .explain{margin-top:6px}.handoff{margin-top:26px;padding:20px 0;display:flex;gap:25px;justify-content:space-between;align-items:center;border-block:1px solid var(--line)}.handoff h2{font-size:26px}.handoff .helper{max-width:525px;margin-bottom:0}.handoffActions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.handoffActions .btn{font-size:12px}footer{padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}footer p{margin:0}footer strong{color:var(--ink)}
+#notice:not(:empty){position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;max-width:min(500px,90vw);border:1px solid #777083;border-radius:9px;padding:8px 15px;background:#30293e;color:white;font-size:13px;box-shadow:0 5px 20px #1f17332b;pointer-events:none}
+dialog{max-width:min(510px,calc(100vw - 28px));max-height:90dvh;overflow:auto;width:100%;padding:23px;border:1px solid #bfbcc7;border-radius:14px;color:var(--ink);background:white;box-shadow:0 18px 80px #27223838}dialog::backdrop{background:#322c4373}.close{font-size:24px;line-height:1;width:38px;height:38px;padding:0}.dHead{align-items:flex-start;margin-bottom:16px}.dHead h2{font-size:30px}dialog label{display:block;margin:12px 0 4px}dialog select{min-height:38px}dialog textarea{resize:vertical;font:12px/1.4 var(--mono)}dialog .helper{margin:7px 0}dialog .actions{margin-top:10px}.error{color:#912e24;font-weight:600;font-size:13px}.error:empty{display:none}.confirm{padding:12px;margin-top:13px;border:1px solid #b89b60;border-radius:6px;background:#faf4e5}.confirm p{margin:4px 0;font-size:13px}#guide p{font-size:14px}#guide .kicker{font-size:10px}
+@media(max-width:890px){.workspace{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:17px}.intro{gap:20px}.matrixHead>div{padding:8px 6px}.cell{font-size:11px;gap:4px;margin-inline:2px}.editor{padding:15px}.plate{min-width:81px}.max{width:calc(100% - 40px)}.handoff{align-items:flex-start}.handoffActions{max-width:260px}}
+@media(max-width:710px){.workspace{grid-template-columns:1fr}.intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px;padding:21px 0}.specimen{min-height:148px}.specimenText{padding:14px}.plate{display:none}.intro h1{font-size:43px}.statusband{margin-bottom:18px;padding:12px 0}.statusband>div{gap:6px;padding-inline:10px}.statusband>div>span:last-child{font-size:11px}.digit{font-size:23px}.ledger .helper{margin-bottom:10px}.filters{margin:10px 0}.cell{font-size:13px;margin:6px 5px}.handoff{flex-direction:column;gap:12px}.handoffActions{justify-content:flex-start;max-width:none}.introDesc{font-size:13px}.editor{padding:18px}.mastrow{min-height:56px}.brandtag{display:none}}
+@media(max-width:490px){.max{width:calc(100% - 26px)}.mastRight{gap:8px}.offline{font-size:0}.offline i{width:6px;height:6px}.brand{font-size:23px;gap:6px}.brandmark{transform:scale(.85)}.intro{grid-template-columns:1fr;gap:13px;padding:19px 0 15px}.intro h1{font-size:40px}.intro h1 br{display:none}.intro h1 em:before{content:' '}.introDesc{margin-top:7px}.specimen{min-height:103px}.specimenText{padding:12px 14px}.specimen h2{font-size:21px;margin:3px 0}.specimen p{font-size:12px;-webkit-line-clamp:2}.plate{display:block;width:79px;min-width:66px;height:84px;margin:4px}.basecode{margin-top:4px;font-size:9px}.statusband>div{display:block;padding-inline:6px}.statusband>div>span{display:block}.statusband>div>span:last-child{font-size:10px;line-height:1.3;margin-top:3px}.cell{font-size:11px;padding:5px 2px;margin-inline:2px}.mlang{padding:6px}.matrixHead,.mrow{grid-template-columns:minmax(68px,.72fr) repeat(var(--columns,2),minmax(0,1fr))}.counter{font-size:9px;white-space:normal}.symbol{width:14px;height:14px;flex-basis:14px}.handoffActions .btn{font-size:11px}.statusband{margin-bottom:15px}.kicker{font-size:9px}.editor{padding:14px}footer{justify-content:flex-start}.sectionHead{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head><body>
+<a class="skip" href="#desk">Skip to proof desk</a>
+<header class="mast"><div class="max mastrow"><div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>Glossward<span class="brandtag">Proof tools</span></div><div class="mastRight"><span class="offline"><i></i> Offline workspace</span><button class="btn small" id="openFiles">Open files <span aria-hidden="true">↗</span></button></div></div></header>
+<main class="max">
+<section class="intro" aria-labelledby="heading"><div class="introCopy"><p class="kicker"><span class="shortline"></span> Metadata fieldwork <span class="slash">/</span> 01</p>
+<h1 id="heading">The localization<br><em>proof desk.</em></h1><p class="introDesc">See which words your ERC-1155 item carries in each language, and which still come from the original.</p></div>
+<div class="specimen"><div class="specimenText"><span class="specTag"><i></i><span id="sampleTag">Synthetic specimen</span></span>
+<h2 id="itemName" dir="auto">Cirrus No. 7</h2><p id="itemDesc" dir="auto"></p><span class="basecode">BASE <b id="baseLocale">en</b></span></div>
+<svg class="plate" viewBox="0 0 190 158" fill="none" aria-hidden="true"><defs><pattern id="papergrid" x="0" y="0" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0v17" stroke="#44417d" stroke-width=".7"/></pattern></defs><rect width="190" height="158" fill="url(#papergrid)"/><g stroke-linejoin="round"><path d="M90 15 143 59 102 115 43 73Z" stroke="#dacfef" fill="#7167c8" stroke-width="1.6"/><path d="m90 15 12 100-23-53Z" fill="#b6a6ff"/><path d="m90 15 53 44-64 3Z" fill="#d2beff"/><path d="m143 59-41 56-23-53Z" fill="#9790db"/><path d="M90 15l12 100m41-56L43 73m36-11 11-47m-11 47 23 53" stroke="#39335f" stroke-width="1.1"/><path d="M102 115c-12 13-1 22 14 19s27-7 35 6" stroke="#f2d17b" stroke-width="2"/><path d="m119 132 4-6 1 6 6 3-7 1-3 6Z" fill="#f2d17b"/><circle cx="90" cy="15" r="2" fill="#e9d491"/><g stroke="#9591af" stroke-width=".8"><path d="M10 31h9m-4.5-4.5v9m147 73h9m-4.5-4.5v9M16 143h10m-5-5v10"/></g></g></svg></div></section>
+<section class="statusband" aria-label="Text review totals"><div><span class="digit" id="mLocales">4</span><span>Target locales</span></div><div><span class="digit green" id="mDistinct">4</span><span>Distinct texts</span></div><div><span class="digit amber" id="mReview">4</span><span>To inspect</span></div><div><span class="digit" id="mKept">0</span><span>Kept as written</span></div></section>
+<section class="workspace" aria-label="Translation review">
+<div class="ledger" id="desk" tabindex="-1"><div class="sectionHead"><div><p class="kicker">01 <span class="slash">/</span> Inventory</p><h2>Locale ledger</h2></div><span class="counter" id="fileCount"></span></div>
+<p class="helper">Select a field to see its source and edit its local text.</p>
+<div class="filters" role="group" aria-label="Locale filter"><button type="button" class="chip" id="allFilter" aria-pressed="true">All locales</button><button type="button" class="chip" id="inspectFilter" aria-pressed="false">Needs inspection</button></div>
+<div id="matrix"></div><p class="helper legend"><span class="legendDot">?</span> No file means not loaded here, not missing online. Distinct wording is not proof of a correct translation.</p></div>
+<div class="editor" id="editor"><div class="sectionHead"><div><p class="kicker">02 <span class="slash">/</span> Desk copy</p><h2 id="proofTitle" tabindex="-1">Field proof</h2></div><span class="localeBadge" id="activeTag"></span></div>
+<div id="editBody"><div class="fieldtabs" id="fieldTabs" role="group" aria-label="Choose a field"></div>
+<div class="basebox"><div class="label">Base text <b id="baseCode2"></b></div><p id="baseText" dir="auto"></p></div>
+<div class="inputHead"><label for="localText" id="localLabel">Locale text</label><span id="fieldState" class="state"></span></div><textarea id="localText" rows="3" dir="auto" spellcheck="true" placeholder="Write the text in this language…"></textarea>
+<p id="explain" class="explain"></p><div class="actions"><button class="btn primary" id="save">Save text</button><button class="btn quiet" id="useBase">Use base text</button><button class="btn quiet" id="keep" hidden>Keep as written</button><button class="btn quiet" id="discard" hidden>Discard edit</button></div>
+<div class="route"><div class="label">URI preview <span>text only</span></div><code id="route"></code><p id="routeWarn" class="explain" hidden>The URI has no {locale} placeholder. Different languages can point to the same path.</p></div>
+<button class="btn block" id="localeJson">Export locale JSON <span aria-hidden="true">↓</span></button>
+</div><p id="noEdit" class="helper" hidden>No target fields to edit. Open a base file with another locale.</p></div>
+</section>
+<section class="handoff"><div><p class="kicker">03 <span class="slash">/</span> Handoff</p><h2>Take the proof with you.</h2><p class="helper">A review lists every field and its source. A workspace keeps the original files, your revisions and review marks.</p></div><div class="handoffActions"><button class="btn" id="reviewTxt">Review notes (.txt) <b aria-hidden="true">↓</b></button><button class="btn" id="reviewJson">Review data (.json) <b aria-hidden="true">↓</b></button><button class="btn" id="saveWorkspace">Save workspace <b aria-hidden="true">↓</b></button><button class="linkbtn" id="undo" hidden>Undo last change</button></div></section>
+<footer><p><strong>Glossward</strong> · Local proof tools</p><p>Text only. No URI requests. <span id="storage">This tab only.</span></p><button class="linkbtn" id="about">How it works</button></footer>
+</main>
+<div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="files" aria-labelledby="filesTitle"><div class="dHead"><div><p class="kicker">Workbench / Files</p><h2 id="filesTitle">Open local data</h2></div><button type="button" class="close" id="closeFiles" aria-label="Close files">×</button></div>
+<label for="kind">What are you opening?</label><select id="kind"><option value="base">Base metadata · new workspace</option><option value="overlay">Locale JSON · selected language</option><option value="workspace">Saved Glossward workspace</option></select>
+<div id="tagWrap" hidden><label for="importTag">Target language</label><select id="importTag"></select></div>
+<p class="helper" id="importHelp"></p><label for="jsonFile">Choose a local JSON file</label><input id="jsonFile" type="file" accept=".json,application/json,text/plain"><label for="paste">Or paste JSON</label><textarea id="paste" rows="5" spellcheck="false" placeholder="{}"></textarea>
+<p id="importError" class="error" role="alert"></p><div class="actions"><button class="btn primary" id="apply">Review import</button><button class="btn quiet" id="resetDemo">Load example</button></div>
+<div id="confirmPanel" class="confirm" hidden><strong id="confirmTitle"></strong><p id="confirmCopy"></p><div class="actions"><button class="btn primary" id="confirmImport">Apply replacement</button><button class="btn" id="cancelImport">Keep current work</button></div></div></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="dHead"><div><p class="kicker">Reader’s key</p><h2 id="guideTitle">How it works</h2></div><button class="close" id="closeGuide" aria-label="Close guide">×</button></div><p>Start with one base metadata JSON containing a name or description and a localization descriptor with <code>default</code>, <code>locales</code>, and <code>uri</code>. Add overlays by choosing their declared language. Nothing is downloaded from a URI.</p><p><strong>Distinct</strong> means the local string differs exactly, not that a translator approved it. If an identical proper name is correct, mark it <strong>Kept as written</strong>. That decision belongs to your workspace, not the exported metadata.</p><p><strong>Base only</strong> is an absent field in a supplied file. <strong>No local file</strong> is unknown. Blank strings and non-string values are flagged separately. URI preview substitutes the exact declared locale; any {id} placeholder stays literal.</p><p>Only top-level <code>name</code> and <code>description</code> present in the base are tracked. Untouched JSON values keep their original spelling, including large numbers. Uncommitted editor text is not exported. Save a workspace to move your review to another browser.</p></dialog>
+<script>/* Glossward • local ERC-1155 text overlay desk. Original code; no external runtime. */
+'use strict';
+const GW = (() => {
+  const K = ['name', 'description'];
+  const LIMIT = 100000, TOTAL = 2000000, MAX_LOCALES = 32;
+  const labels = {distinct:'Distinct text',same:'Same as base',approved:'Kept as written',missing:'Base only',blank:'Blank text',invalid:'Not text',unloaded:'No local file'};
+  const bytes = s => new TextEncoder().encode(s).length;
+  const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+  const obj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const fail = s => { throw Error(s); };
+  const json = (s,limit,where) => {
+    if(typeof s !== 'string'||bytes(s)>limit) fail(where+' exceeds '+(limit/1000)+' KB or is not text.');
+    s=s.replace(/^\uFEFF/,'');
+    let x;try{x=JSON.parse(s);}catch{fail(where+' is not valid JSON.');}
+    if(!obj(x))fail(where+' must be a JSON object.');return {s,x};
+  };
+  // JSON.parse checks syntax first. Index only top-level value slices so editing
+  // one string never reserializes unknown numbers, escapes, keys, or nested data.
+  function members(raw,where='Document'){
+    const {s,x}=json(raw,LIMIT,where);let i=0;
+    const space=()=>{while(i<s.length&&/[\t\n\r ]/.test(s[i]))i++;};
+    const stringEnd=()=>{i++;while(i<s.length){const c=s[i++];if(c==='\\')i++;else if(c==='"')break;}};
+    const valueEnd=()=>{
+      if(s[i]==='"'){stringEnd();return;}
+      if(s[i]==='{'||s[i]==='['){let level=0;do{const c=s[i];if(c==='"'){stringEnd();continue;}if(c==='{'||c==='[')level++;else if(c==='}'||c===']')level--;i++;}while(level>0);return;}
+      while(i<s.length&&!/[,}\]\t\r\n ]/.test(s[i]))i++;
+    };
+    space();i++;space();const entries=new Map();
+    while(s[i]!=='}'){const start=i;stringEnd();const key=JSON.parse(s.slice(start,i));if(entries.has(key))fail(where+' repeats top-level key "'+key+'".');
+      space();i++;space();const vStart=i;valueEnd();entries.set(key,{pair:s.slice(start,i),val:s.slice(vStart,i)});space();if(s[i]===','){i++;space();}}
+    return {s,x,entries};
+  }
+  function setField(raw,key,value){
+    if(!K.includes(key))fail('Unsupported field.');
+    if(value!==null&&(typeof value!=='string'||!value.trim()))fail('Enter non-blank text, or explicitly use the base.');
+    const m=members(raw), pairs=[];let found=false;
+    for(const [k,e] of m.entries){if(k!==key){pairs.push(e.pair);continue;}found=true;if(value!==null)pairs.push(JSON.stringify(k)+': '+JSON.stringify(value));}
+    if(!found&&value!==null)pairs.push(JSON.stringify(key)+': '+JSON.stringify(value));
+    const result=pairs.length?'{\n  '+pairs.join(',\n  ')+'\n}\n':'{}\n';members(result);return result;
+  }
+  function language(tag){
+    if(typeof tag!=='string'||!tag||tag.length>85||!/^[a-zA-Z0-9]+(?:[-_][a-zA-Z0-9]+)*$/.test(tag))fail('Locale names must be short language tags (e.g. fr, pt-BR or zh_Hant).');
+    try{return Intl.getCanonicalLocales(tag.replaceAll('_','-'))[0]}catch{fail('Unsupported locale tag: '+tag+'.');}
+  }
+  function base(raw){
+    const m=members(raw,'Base file'),b=m.x;
+    const keys=K.filter(k=>own(b,k));if(!keys.length)fail('The base needs a name or description.');
+    for(const k of keys)if(typeof b[k]!=='string'||!b[k].trim())fail('Base '+k+' must be non-blank text.');
+    if(!m.entries.has('localization')||!obj(b.localization))fail('Missing localization object.');
+    members(m.entries.get('localization').val,'Localization descriptor');
+    const d=b.localization,def=language(d.default);
+    if(typeof d.uri!=='string'||!d.uri.trim())fail('localization.uri must be non-empty text.');
+    if(!Array.isArray(d.locales)||d.locales.length>MAX_LOCALES+1)fail('Provide an array of at most '+MAX_LOCALES+' target locales plus the default.');
+    const seen=new Set(),targets=[];
+    for(const rawTag of d.locales){const id=language(rawTag);if(seen.has(id))fail('Duplicate locale: '+rawTag+'.');seen.add(id);if(id!==def)targets.push(rawTag);}
+    if(targets.length>MAX_LOCALES)fail('Too many target locales (maximum '+MAX_LOCALES+').');
+    return {raw:m.s,x:b,keys,def:d.default,uri:d.uri,targets};
+  }
+  const demoBase={name:'Cirrus No. 7',description:'A night kite sewn from seven indigo panels. Its silver tail marks the wind on the ridge.',properties:{collection:'Wind Archive',accession:'WA-007'},localization:{uri:'./folios/{locale}/cirrus-07.json',default:'en',locales:['en','fr','es','ja','de']}};
+  const str=x=>JSON.stringify(x,null,2)+'\n';
+  const fresh=raw=>({format:'glossward/1',base:base(raw).raw,overlays:Object.create(null),approvals:Object.create(null)});
+  const demo=()=>{const w=fresh(str(demoBase));w.overlays.fr=str({name:'Cirrus nº 7',properties:{catalogue:'Cerfs-volants'}});w.overlays.es=str({name:'Cirrus No. 7',description:'Una cometa nocturna cosida con siete paños índigo. Su cola plateada señala el viento en la cresta.'});w.overlays.ja=str({name:'巻雲 第7号',description:'藍色の布七枚で仕立てた夜の凧。銀の尾が尾根を渡る風を示す。'});return w;};
+  function validate(w){
+    if(!obj(w)||w.format!=='glossward/1'||!obj(w.overlays)||!obj(w.approvals))fail('Not a Glossward v1 workspace.');
+    const b=base(w.base),out=fresh(b.raw);
+    for(const [tag,raw] of Object.entries(w.overlays)){if(!b.targets.includes(tag))fail('Undeclared overlay: '+tag+'.');out.overlays[tag]=members(raw,'Overlay '+tag).s;}
+    for(const [tag,marks] of Object.entries(w.approvals)){if(!b.targets.includes(tag)||!obj(marks))fail('Invalid review marks.');const t=Object.create(null);
+      for(const [k,v] of Object.entries(marks)){if(!b.keys.includes(k)||typeof v!=='string')fail('Invalid review mark.');if(own(out.overlays,tag)&&v===b.x[k]&&members(out.overlays[tag]).x[k]===v)t[k]=v;}
+      if(Object.keys(t).length)out.approvals[tag]=t;
+    }
+    if(bytes(JSON.stringify(out))>TOTAL)fail('Workspace exceeds 2 MB.');return out;
+  }
+  function restore(raw){return validate(json(raw,TOTAL,'Workspace').x);}
+  function analyze(w){
+    const b=base(w.base),counts=Object.fromEntries(Object.keys(labels).map(x=>[x,0]));
+    const rows=b.targets.map(tag=>{const loaded=own(w.overlays,tag),o=loaded?members(w.overlays[tag]).x:{};
+      const fields=b.keys.map(k=>{const has=loaded&&own(o,k),v=has?o[k]:null;let state;
+        if(!loaded)state='unloaded';else if(!has)state='missing';else if(typeof v!=='string')state='invalid';else if(!v.trim())state='blank';else if(v===b.x[k])state=w.approvals[tag]?.[k]===v?'approved':'same';else state='distinct';
+        counts[state]++;return {key:k,state,base:b.x[k],local:v,visible:!loaded||!has?b.x[k]:(typeof v==='string'?v:null)};
+      });return {tag,loaded,uri:b.uri.split('{locale}').join(tag),fields,attention:fields.some(f=>!['distinct','approved'].includes(f.state))};
+    });return {b,rows,counts,total:rows.length*b.keys.length};
+  }
+  function mutate(w,tag,fn){
+    if(!base(w.base).targets.includes(tag))fail('Choose a declared target locale.');
+    const next={...w,overlays:{...w.overlays},approvals:{...w.approvals}};fn(next);return validate(next);
+  }
+  function overlay(w,tag,raw){return mutate(w,tag,n=>{n.overlays[tag]=members(raw,'Locale file').s;delete n.approvals[tag];});}
+  function edit(w,tag,k,v){if(!base(w.base).keys.includes(k))fail('This field is not in the base.');return mutate(w,tag,n=>{
+    n.overlays[tag]=setField(own(n.overlays,tag)?n.overlays[tag]:'{}',k,v);const marks={...n.approvals[tag]};delete marks[k];n.approvals[tag]=marks;
+  });}
+  function approve(w,tag,k,yes){const f=analyze(w).rows.find(x=>x.tag===tag)?.fields.find(x=>x.key===k);if(!f||!['same','approved'].includes(f.state))fail('Only exact matches can be marked as intentionally unchanged.');
+    return mutate(w,tag,n=>{const marks={...n.approvals[tag]};if(yes)marks[k]=f.base;else delete marks[k];n.approvals[tag]=marks;});}
+  function report(w){const a=analyze(w);return str({format:'glossward-review/1',item:a.b.x.name??null,defaultLocale:a.b.def,scope:'Local files; top-level name and description present in the base. Distinct text is not proof of translation quality.',fields:a.b.keys,counts:a.counts,locales:a.rows.map(r=>({locale:r.tag,fileProvided:r.loaded,uriPreview:r.uri,fields:r.fields.map(f=>({key:f.key,status:f.state,base:f.base,local:f.local}))}))});}
+  function filename(tag){if(!/^[A-Za-z0-9_-]+$/.test(tag))fail('Unsupported filename.');return tag+'.json';}
+  return {K,LIMIT,TOTAL,labels,bytes,members,setField,language,base,demo,fresh,validate,restore,analyze,overlay,edit,approve,report,filename};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=GW;
+</script><script>'use strict';
+(() => {
+  const $=x=>document.getElementById(x), E=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+  const G=GW,uk='glossward.desk.1',sample=G.demo();let w=sample,tag='fr',key='description',filter=false,canStore=true,loadNote='',undoState=null,pending=null,noticeTimer,fileSeq=0;
+  const drafts=new Map(),sym={distinct:'✓',same:'=',approved:'✓',missing:'↩',blank:'!',invalid:'!',unloaded:'?'};
+  let display;try{display=new Intl.DisplayNames(['en'],{type:'language'});}catch{}
+  const langName=t=>{try{return display?.of(G.language(t))||t}catch{return t}};
+  const stamp=(t,k)=>t+'|'+k;
+  function say(m){clearTimeout(noticeTimer);$('notice').textContent=m;noticeTimer=setTimeout(()=>{$('notice').textContent='';},4600);}
+  function readSession(){try{const raw=localStorage.getItem(uk);if(!raw)return;const x=JSON.parse(raw);w=G.validate(x.ws);tag=typeof x.tag==='string'?x.tag:'';key=x.key||'name';filter=!!x.filter;
+    if(Array.isArray(x.drafts)){for(const e of x.drafts)if(Array.isArray(e)&&e.length===2&&typeof e[0]==='string'&&typeof e[1]==='string'&&e[1].length<=G.LIMIT)drafts.set(...e);}}
+    catch{canStore=false;w=sample;drafts.clear();loadNote='The saved desk could not be read. The example is shown; your saved data was not overwritten.';}}
+  function persist(){if(canStore)try{localStorage.setItem(uk,JSON.stringify({ws:w,tag,key,filter,drafts:[...drafts]}));}catch{canStore=false;}
+    $('storage').textContent=canStore?'Draft saved in this browser.':'Session only. Save a workspace file.';}
+  const mark=(n,change,clearDrafts,sel)=>{undoState={ws:w,tag,key,filter,drafts:[...drafts],change};w=n;if(clearDrafts==='all')drafts.clear();else if(clearDrafts){for(const k of drafts.keys())if(k.startsWith(clearDrafts+'|'))drafts.delete(k);}if(sel){tag=sel[0];key=sel[1];}persist();render();};
+  const analysis=()=>G.analyze(w);
+  function chosen(a){let row=a.rows.find(r=>r.tag===tag);if(!row){row=a.rows[0];tag=row?.tag||'';}let f=row?.fields.find(f=>f.key===key);if(!f){f=row?.fields[0];key=f?.key||'name';}return {row,f};}
+  const rawLocal=f=>typeof f?.local==='string'?f.local:'';
+  function toggleDraft(f){const k=stamp(tag,key),v=$('localText').value;if(v!==rawLocal(f))drafts.set(k,v);else drafts.delete(k);}
+  function updateActions(f,row){const draft=drafts.has(stamp(tag,key));$('discard').hidden=!draft;$('save').disabled=!draft||!$('localText').value.trim();
+    $('useBase').disabled=!row.loaded||f.state==='missing';$('keep').hidden=!['same','approved'].includes(f.state);$('keep').disabled=draft;
+    $('keep').textContent=f.state==='approved'?'Unmark decision':'Keep as written';
+    const pendingHere=[...drafts.keys()].some(k=>k.startsWith(tag+'|'));$('localeJson').disabled=!row.loaded||pendingHere;$('localeJson').title=!row.loaded?'No local file to export.':pendingHere?'Save or discard this locale’s edits before exporting.':'Download the local overlay, not the merged preview.';
+    for(const id of ['reviewTxt','reviewJson','saveWorkspace']){$(id).disabled=!!drafts.size;$(id).title=drafts.size?'Save or discard pending field edits before exporting.':'';}
+    $('undo').hidden=!undoState;
+    $('explain').textContent=draft?'Uncommitted edit. Save this text or discard it before export.':({
+      unloaded:'No file has been loaded for this locale. Saving text starts a local overlay.',
+      missing:'This file has no value for this field. The preview falls back to the base text above.',
+      blank:'The local value is blank. Write the intended text, or remove the key to use the base.',
+      invalid:'This local value is not a string. Replace it with text, or remove the key to use the base.',
+      same:'Exactly matches the original. If that is intentional, keep it as written.',
+      approved:'Identical wording was marked intentional. The mark is not written to the locale JSON.',
+      distinct:'Different wording is present. Check the meaning against the base before publishing.'
+    }[f.state]);
+  }
+  function badge(state){const x=E('span',sym[state],'symbol');x.setAttribute('aria-hidden','true');return x;}
+  function render(){
+    const a=analysis(),c=a.counts,{row,f}=chosen(a),isSample=a.b.raw===sample.base;
+    $('sampleTag').textContent=isSample?'Synthetic specimen':'Local document';document.querySelector('.specimen').classList.toggle('generic',!isSample);
+    $('itemName').textContent=a.b.x.name||'Untitled item';$('itemName').lang=G.language(a.b.def);$('itemDesc').textContent=a.b.x.description||'No description declared.';$('itemDesc').lang=G.language(a.b.def);$('baseLocale').textContent=a.b.def;
+    $('mLocales').textContent=a.rows.length;$('mDistinct').textContent=c.distinct;$('mReview').textContent=a.total-c.distinct-c.approved;$('mKept').textContent=c.approved;$('fileCount').textContent=a.rows.filter(r=>r.loaded).length+'/'+a.rows.length+' files loaded';
+    $('allFilter').setAttribute('aria-pressed',String(!filter));$('inspectFilter').setAttribute('aria-pressed',String(filter));const matrix=$('matrix');matrix.replaceChildren();matrix.style.setProperty('--columns',a.b.keys.length);matrix.setAttribute('role','table');matrix.setAttribute('aria-label','Language and field review');
+    const head=E('div',undefined,'matrixHead');head.setAttribute('role','row');for(const t of ['Locale',...a.b.keys]){const h=E('div',t);h.setAttribute('role','columnheader');head.append(h);}matrix.append(head);
+    const rows=a.rows.filter(r=>!filter||r.attention);for(const r of rows){const m=E('div',undefined,'mrow');m.setAttribute('role','row');const l=E('div',undefined,'mlang');l.setAttribute('role','rowheader');l.append(E('b',langName(r.tag)),E('small',r.tag));m.append(l);for(const v of r.fields){const cell=E('div');cell.setAttribute('role','cell');const bt=E('button',undefined,'cell s-'+v.state);bt.dataset.tag=r.tag;bt.dataset.field=v.key;bt.setAttribute('aria-label',langName(r.tag)+', '+v.key+': '+G.labels[v.state]);bt.setAttribute('aria-pressed',String(r.tag===tag&&v.key===key));bt.append(badge(v.state),E('span',G.labels[v.state]));bt.onclick=()=>{tag=r.tag;key=v.key;render();persist();$('proofTitle').focus({preventScroll:innerWidth>710});};cell.append(bt);m.append(cell);}matrix.append(m);}
+    let empty=$('emptyMatrix');if(empty)empty.remove();if(!rows.length){const z=E('p',a.rows.length?'No locales need inspection in this local proof.':'No target locales declared. Open a base with another language to compare.','empty');z.id='emptyMatrix';matrix.after(z);}
+    $('activeTag').textContent=row?row.tag:'—';$('editBody').hidden=!row;$('noEdit').hidden=!!row;for(const id of ['reviewTxt','reviewJson','saveWorkspace'])$(id).disabled=!!drafts.size;$('undo').hidden=!undoState;
+    if(!row)return;
+    const tabs=$('fieldTabs');tabs.replaceChildren();for(const v of row.fields){const bt=E('button',v.key);bt.dataset.key=v.key;bt.setAttribute('aria-pressed',String(v.key===key));bt.onclick=()=>{key=v.key;render();persist();$('fieldTabs').querySelector('[aria-pressed="true"]').focus();};tabs.append(bt);}
+    $('baseText').textContent=f.base;$('baseText').lang=G.language(a.b.def);$('baseCode2').textContent=a.b.def;
+    $('localLabel').textContent=langName(tag)+' '+key;$('localText').lang=G.language(tag);$('localText').value=drafts.has(stamp(tag,key))?drafts.get(stamp(tag,key)):rawLocal(f);$('fieldState').textContent=G.labels[f.state];$('route').textContent=row.uri;$('routeWarn').hidden=a.b.uri.includes('{locale}');updateActions(f,row);
+  }
+  $('localText').oninput=()=>{const {row,f}=chosen(analysis());toggleDraft(f);updateActions(f,row);persist();};
+  $('save').onclick=()=>{try{const n=G.edit(w,tag,key,$('localText').value),k=stamp(tag,key);mark(n,'save text',null);drafts.delete(k);persist();render();$('proofTitle').focus({preventScroll:true});say('Saved '+tag+' '+key+' in the local overlay.');}catch(e){say(e.message);}};
+  $('discard').onclick=()=>{drafts.delete(stamp(tag,key));persist();render();$('localText').focus();say('Edit discarded.');};
+  $('useBase').onclick=()=>{try{const n=G.edit(w,tag,key,null),k=stamp(tag,key);mark(n,'use base text',null);drafts.delete(k);persist();render();$('proofTitle').focus({preventScroll:true});say('Local field removed; base text is now used. Undo is available.');}catch(e){say(e.message);}};
+  $('keep').onclick=()=>{const f=chosen(analysis()).f;mark(G.approve(w,tag,key,f.state!=='approved'),'review mark',null);say(f.state==='approved'?'Review mark removed.':'Identical text marked intentional.');};
+  $('undo').onclick=()=>{const u=undoState;if(!u)return;w=u.ws;tag=u.tag;key=u.key;filter=u.filter;drafts.clear();for(const e of u.drafts)drafts.set(...e);undoState=null;persist();render();$('proofTitle').focus({preventScroll:true});say('Undid '+u.change+'.');};
+  for(const [id,v] of [['allFilter',false],['inspectFilter',true]])$(id).onclick=()=>{filter=v;render();persist();};
+  function download(name,data,type){const a=E('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);say('Prepared '+name+'.');}
+  $('localeJson').onclick=()=>download(G.filename(tag),w.overlays[tag],'application/json');
+  $('reviewJson').onclick=()=>download('glossward-review.json',G.report(w),'application/json');
+  const notes=()=>{const a=analysis(),out=['GLOSSWARD · LOCALIZATION PROOF',a.b.x.name||'Untitled item','Base: '+a.b.def+' · '+a.rows.length+' target locales','','Local files only. Distinct text is not a translation-quality judgment.',''];for(const r of a.rows){out.push(langName(r.tag)+' ['+r.tag+']',r.uri,r.loaded?'Local file supplied':'No local file supplied');for(const f of r.fields){out.push('  '+f.key+': '+G.labels[f.state],'    Base: '+JSON.stringify(f.base));if(r.loaded&&f.state!=='missing')out.push('    Local: '+(f.state==='invalid'?'[non-text JSON value]':JSON.stringify(f.local)));}out.push('');}return out.join('\n');};
+  $('reviewTxt').onclick=()=>download('glossward-review.txt',notes(),'text/plain;charset=utf-8');$('saveWorkspace').onclick=()=>download('review.glossward.json',JSON.stringify(w),'application/json');
+  function dropPending(){pending=null;$('confirmPanel').hidden=true;$('importError').textContent='';}
+  function kindChanged(){fileSeq++;dropPending();const kind=$('kind').value;$('paste').value='';$('jsonFile').value='';$('tagWrap').hidden=kind!=='overlay';
+    $('importHelp').textContent=kind==='base'?'Start a new proof. The base needs name or description and localization.default, locales and uri. Up to 100 KB.':kind==='overlay'?'Choose the declared language for this local file. The file name does not determine the language. Up to 100 KB.':'Restore a Glossward v1 workspace, including review marks. Up to 2 MB.';
+  }
+  $('openFiles').onclick=()=>{const a=analysis();$('importTag').replaceChildren();for(const r of a.rows){const opt=E('option',langName(r.tag)+' · '+r.tag);opt.value=r.tag;$('importTag').append(opt);}$('importTag').value=tag;$('kind').querySelector('[value=overlay]').disabled=!a.rows.length;$('kind').value='base';kindChanged();$('files').showModal();$('kind').focus();};
+  $('kind').onchange=kindChanged;$('importTag').onchange=dropPending;$('paste').oninput=()=>{fileSeq++;dropPending();};
+  $('jsonFile').onchange=async()=>{dropPending();const f=$('jsonFile').files[0];if(!f)return;const seq=++fileSeq,limit=$('kind').value==='workspace'?G.TOTAL:G.LIMIT;
+    try{if(f.size>limit)throw Error('File exceeds '+(limit/1000)+' KB.');const t=await f.text();if(seq!==fileSeq)return;$('paste').value=t;$('paste').focus();}catch(e){if(seq===fileSeq){$('paste').value='';$('importError').textContent=e.message;}}};
+  function stage(next,change,clear,select,summary){pending={next,change,clear,select};$('confirmTitle').textContent=summary;$('confirmCopy').textContent=clear==='all'?'Replaces the current workspace and its edits. Save your workspace first if you need both. You can undo once during this session.':'Only this language’s local file, pending edits and review marks are replaced. Other languages are unchanged.';$('confirmPanel').hidden=false;$('cancelImport').focus();}
+  $('apply').onclick=()=>{dropPending();try{const kind=$('kind').value,raw=$('paste').value;if(!raw.trim())throw Error('Choose a file or paste its JSON first.');
+    if(kind==='overlay'){const t=$('importTag').value;stage(G.overlay(w,t,raw),'import locale',t,[t,key],'Use this '+langName(t)+' file?');}
+    else{const n=kind==='base'?G.fresh(raw):G.restore(raw),a=G.analyze(n);stage(n,kind==='base'?'replace base':'restore workspace','all',[a.rows[0]?.tag||'',a.b.keys[0]],'Open '+(a.b.x.name||'untitled item')+' · '+a.rows.length+' target locales?');}
+  }catch(e){$('importError').textContent=e.message;$('paste').focus();}};
+  $('resetDemo').onclick=()=>{dropPending();stage(G.demo(),'load example','all',['fr','description'],'Open the Cirrus No. 7 example?');};
+  $('cancelImport').onclick=()=>{dropPending();$('apply').focus();};
+  $('confirmImport').onclick=()=>{if(!pending)return;const p=pending;mark(p.next,p.change,p.clear,p.select);$('files').close();say('Local files applied.');};
+  $('closeFiles').onclick=()=>$('files').close();$('files').addEventListener('close',()=>{fileSeq++;dropPending();$('openFiles').focus({preventScroll:true});});
+  $('about').onclick=()=>{$('guide').showModal();$('closeGuide').focus();};$('closeGuide').onclick=()=>$('guide').close();
+  readSession();render();persist();if(loadNote)say(loadNote);
+})();
+</script></body></html>

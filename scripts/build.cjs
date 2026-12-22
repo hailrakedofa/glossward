@@ -1,0 +1,2 @@
+'use strict';
+const fs=require('node:fs'),p=require('node:path'),root=p.join(__dirname,'..'),get=n=>fs.readFileSync(p.join(root,n),'utf8');let html=get('src/shell.html');for(const [marker,file] of [['STYLE','style.css'],['ENGINE','engine.cjs'],['UI','ui.js']]){const m='/*__'+marker+'__*/';if(html.split(m).length!==2)throw Error('Invalid marker '+marker);html=html.replace(m,()=>get('src/'+file));}fs.writeFileSync(p.join(root,'Glossward.html'),html);
