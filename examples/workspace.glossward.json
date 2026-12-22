@@ -1,0 +1,10 @@
+{
+  "format": "glossward/1",
+  "base": "{\n  \"name\": \"Cirrus No. 7\",\n  \"description\": \"A night kite sewn from seven indigo panels. Its silver tail marks the wind on the ridge.\",\n  \"properties\": {\n    \"collection\": \"Wind Archive\",\n    \"accession\": \"WA-007\"\n  },\n  \"localization\": {\n    \"uri\": \"./folios/{locale}/cirrus-07.json\",\n    \"default\": \"en\",\n    \"locales\": [\n      \"en\",\n      \"fr\",\n      \"es\",\n      \"ja\",\n      \"de\"\n    ]\n  }\n}\n",
+  "overlays": {
+    "fr": "{\n  \"name\": \"Cirrus nº 7\",\n  \"properties\": {\n    \"catalogue\": \"Cerfs-volants\"\n  }\n}\n",
+    "es": "{\n  \"name\": \"Cirrus No. 7\",\n  \"description\": \"Una cometa nocturna cosida con siete paños índigo. Su cola plateada señala el viento en la cresta.\"\n}\n",
+    "ja": "{\n  \"name\": \"巻雲 第7号\",\n  \"description\": \"藍色の布七枚で仕立てた夜の凧。銀の尾が尾根を渡る風を示す。\"\n}\n"
+  },
+  "approvals": {}
+}

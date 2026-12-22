@@ -1,0 +1,19 @@
+{
+  "name": "Cirrus No. 7",
+  "description": "A night kite sewn from seven indigo panels. Its silver tail marks the wind on the ridge.",
+  "properties": {
+    "collection": "Wind Archive",
+    "accession": "WA-007"
+  },
+  "localization": {
+    "uri": "./folios/{locale}/cirrus-07.json",
+    "default": "en",
+    "locales": [
+      "en",
+      "fr",
+      "es",
+      "ja",
+      "de"
+    ]
+  }
+}
