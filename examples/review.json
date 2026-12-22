@@ -1,0 +1,97 @@
+{
+  "format": "glossward-review/1",
+  "item": "Cirrus No. 7",
+  "defaultLocale": "en",
+  "scope": "Local files; top-level name and description present in the base. Distinct text is not proof of translation quality.",
+  "fields": [
+    "name",
+    "description"
+  ],
+  "counts": {
+    "distinct": 4,
+    "same": 1,
+    "approved": 0,
+    "missing": 1,
+    "blank": 0,
+    "invalid": 0,
+    "unloaded": 2
+  },
+  "locales": [
+    {
+      "locale": "fr",
+      "fileProvided": true,
+      "uriPreview": "./folios/fr/cirrus-07.json",
+      "fields": [
+        {
+          "key": "name",
+          "status": "distinct",
+          "base": "Cirrus No. 7",
+          "local": "Cirrus nº 7"
+        },
+        {
+          "key": "description",
+          "status": "missing",
+          "base": "A night kite sewn from seven indigo panels. Its silver tail marks the wind on the ridge.",
+          "local": null
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "fileProvided": true,
+      "uriPreview": "./folios/es/cirrus-07.json",
+      "fields": [
+        {
+          "key": "name",
+          "status": "same",
+          "base": "Cirrus No. 7",
+          "local": "Cirrus No. 7"
+        },
+        {
+          "key": "description",
+          "status": "distinct",
+          "base": "A night kite sewn from seven indigo panels. Its silver tail marks the wind on the ridge.",
+          "local": "Una cometa nocturna cosida con siete paños índigo. Su cola plateada señala el viento en la cresta."
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "fileProvided": true,
+      "uriPreview": "./folios/ja/cirrus-07.json",
+      "fields": [
+        {
+          "key": "name",
+          "status": "distinct",
+          "base": "Cirrus No. 7",
+          "local": "巻雲 第7号"
+        },
+        {
+          "key": "description",
+          "status": "distinct",
+          "base": "A night kite sewn from seven indigo panels. Its silver tail marks the wind on the ridge.",
+          "local": "藍色の布七枚で仕立てた夜の凧。銀の尾が尾根を渡る風を示す。"
+        }
+      ]
+    },
+    {
+      "locale": "de",
+      "fileProvided": false,
+      "uriPreview": "./folios/de/cirrus-07.json",
+      "fields": [
+        {
+          "key": "name",
+          "status": "unloaded",
+          "base": "Cirrus No. 7",
+          "local": null
+        },
+        {
+          "key": "description",
+          "status": "unloaded",
+          "base": "A night kite sewn from seven indigo panels. Its silver tail marks the wind on the ridge.",
+          "local": null
+        }
+      ]
+    }
+  ]
+}
